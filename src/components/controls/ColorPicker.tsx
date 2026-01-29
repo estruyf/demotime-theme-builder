@@ -1,25 +1,30 @@
 import { useState, useCallback } from 'react';
 import { HexColorPicker, HexColorInput } from 'react-colorful';
 import * as Popover from '@radix-ui/react-popover';
+import { X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { COLOR_PRESETS, getContrastColor, isValidHex } from '../../utils/colorUtils';
 
 interface ColorPickerProps {
   value: string;
   onChange: (color: string) => void;
+  onClear?: () => void;
   label?: string;
   presets?: string[];
   className?: string;
   disabled?: boolean;
+  showClear?: boolean;
 }
 
 export function ColorPicker({
   value,
   onChange,
+  onClear,
   label,
   presets = COLOR_PRESETS,
   className,
   disabled = false,
+  showClear = false,
 }: ColorPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -39,28 +44,29 @@ export function ColorPicker({
       {label && (
         <label className="text-sm font-medium text-muted-foreground">{label}</label>
       )}
-      <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
-        <Popover.Trigger asChild disabled={disabled}>
-          <button
-            className={cn(
-              'flex items-center gap-2 px-3 py-2 rounded-md border border-input',
-              'hover:bg-accent hover:text-accent-foreground transition-colors',
-              'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
-              disabled && 'opacity-50 cursor-not-allowed'
-            )}
-          >
-            <div
-              className="w-6 h-6 rounded border border-border shadow-sm"
-              style={{ backgroundColor: value }}
-            />
-            <span
-              className="text-sm font-mono uppercase"
-              style={{ color: 'inherit' }}
+      <div className="flex items-center gap-1">
+        <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
+          <Popover.Trigger asChild disabled={disabled}>
+            <button
+              className={cn(
+                'flex items-center gap-2 px-3 py-2 rounded-md border border-input',
+                'hover:bg-accent hover:text-accent-foreground transition-colors',
+                'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+                disabled && 'opacity-50 cursor-not-allowed'
+              )}
             >
-              {value}
-            </span>
-          </button>
-        </Popover.Trigger>
+              <div
+                className="w-6 h-6 rounded border border-border shadow-sm"
+                style={{ backgroundColor: value }}
+              />
+              <span
+                className="text-sm font-mono uppercase"
+                style={{ color: 'inherit' }}
+              >
+                {value}
+              </span>
+            </button>
+          </Popover.Trigger>
 
         <Popover.Portal>
           <Popover.Content
@@ -131,6 +137,23 @@ export function ColorPicker({
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
+
+      {/* Clear button */}
+      {showClear && onClear && (
+        <button
+          onClick={onClear}
+          className={cn(
+            'p-2 rounded-md border border-input',
+            'hover:bg-destructive/10 hover:border-destructive hover:text-destructive',
+            'transition-colors',
+            'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2'
+          )}
+          title="Reset to inherited value"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      )}
+      </div>
     </div>
   );
 }

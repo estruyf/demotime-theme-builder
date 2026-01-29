@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Download, Upload, RotateCcw, Eye, Code, Palette } from 'lucide-react';
+import { Download, Upload, RotateCcw, Eye, Code, Palette, Package } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
 import { generateCSS } from '../../generators/cssGenerator';
+import { exportTheme, downloadBlob } from '../../utils/exportTheme';
 
 interface HeaderProps {
   onShowCode: () => void;
@@ -38,6 +39,21 @@ export function Header({ onShowCode, showingCode }: HeaderProps) {
     a.click();
     URL.revokeObjectURL(url);
     setShowExportDialog(false);
+  };
+
+  const handleExportZip = async () => {
+    try {
+      const blob = await exportTheme(config, {
+        includeAssets: config.assets.assets.length > 0,
+        includeVscodeThemes: true,
+        themeName: config.metadata.name,
+      });
+      downloadBlob(blob, `${config.metadata.name}-theme.zip`);
+      setShowExportDialog(false);
+    } catch (err) {
+      console.error('Export failed:', err);
+      alert('Failed to export theme. Please try again.');
+    }
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -150,6 +166,24 @@ export function Header({ onShowCode, showingCode }: HeaderProps) {
               </Dialog.Description>
               <div className="space-y-3">
                 <button
+                  onClick={handleExportZip}
+                  className={cn(
+                    'w-full flex items-center gap-3 p-4 rounded-lg border-2 border-primary',
+                    'hover:bg-primary/5 transition-colors text-left'
+                  )}
+                >
+                  <Package className="h-5 w-5 text-primary" />
+                  <div>
+                    <div className="font-medium flex items-center gap-2">
+                      ZIP Package
+                      <span className="text-xs bg-primary text-primary-foreground px-1.5 py-0.5 rounded">Recommended</span>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Complete theme with CSS, assets &amp; README
+                    </div>
+                  </div>
+                </button>
+                <button
                   onClick={handleExportCSS}
                   className={cn(
                     'w-full flex items-center gap-3 p-4 rounded-lg border border-input',
@@ -158,9 +192,9 @@ export function Header({ onShowCode, showingCode }: HeaderProps) {
                 >
                   <Code className="h-5 w-5 text-primary" />
                   <div>
-                    <div className="font-medium">CSS File</div>
+                    <div className="font-medium">CSS File Only</div>
                     <div className="text-sm text-muted-foreground">
-                      Ready-to-use theme stylesheet ({config.metadata.name}.css)
+                      Just the theme stylesheet ({config.metadata.name}.css)
                     </div>
                   </div>
                 </button>
@@ -179,6 +213,16 @@ export function Header({ onShowCode, showingCode }: HeaderProps) {
                     </div>
                   </div>
                 </button>
+              </div>
+
+              {/* Usage instructions */}
+              <div className="mt-4 p-3 bg-muted rounded-lg">
+                <p className="text-xs text-muted-foreground">
+                  <strong>Usage:</strong> After exporting, copy the files to your project and add this to VS Code settings:
+                </p>
+                <code className="block mt-1 text-xs bg-background px-2 py-1 rounded">
+                  "demoTime.customTheme": ".demo/theme/{config.metadata.name}.css"
+                </code>
               </div>
               <div className="flex justify-end mt-4">
                 <Dialog.Close asChild>

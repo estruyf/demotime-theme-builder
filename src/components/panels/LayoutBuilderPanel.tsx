@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Plus, Trash2, FileCode, Settings, Eye, X } from 'lucide-react';
+import { Plus, Trash2, FileCode, Settings, X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
 import type { CustomLayout, LayoutMetadata } from '../../types/theme';

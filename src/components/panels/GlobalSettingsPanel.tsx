@@ -2,11 +2,18 @@ import * as Tabs from '@radix-ui/react-tabs';
 import * as ScrollArea from '@radix-ui/react-scroll-area';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
-import { ColorPicker, FontSelector, SpacingControl, SliderInput } from '../controls';
+import { ColorPicker, FontSelector, SpacingControl, BackgroundImageControl } from '../controls';
+import { createDefaultThemeConfig } from '../../constants/defaultConfig';
 
 export function GlobalSettingsPanel() {
-  const { config, setMetadata, setGlobalConfig, setGlobalTypography } = useThemeStore();
+  const { config, setMetadata, setGlobalConfig, setGlobalTypography, setGlobalBackgroundImage } = useThemeStore();
   const { metadata, global } = config;
+  const defaultConfig = createDefaultThemeConfig();
+
+  // Helper to clear a global color property
+  const clearGlobalColor = (property: keyof typeof global) => {
+    setGlobalConfig({ [property]: defaultConfig.global[property as keyof typeof defaultConfig.global] });
+  };
 
   return (
     <div className="h-full flex flex-col">
@@ -177,13 +184,29 @@ export function GlobalSettingsPanel() {
                     label="Background"
                     value={global.backgroundColor}
                     onChange={(backgroundColor) => setGlobalConfig({ backgroundColor })}
+                    showClear={global.backgroundColor !== defaultConfig.global.backgroundColor}
+                    onClear={() => clearGlobalColor('backgroundColor')}
                   />
                   <ColorPicker
                     label="Text Color"
                     value={global.textColor}
                     onChange={(textColor) => setGlobalConfig({ textColor })}
+                    showClear={global.textColor !== defaultConfig.global.textColor}
+                    onClear={() => clearGlobalColor('textColor')}
                   />
                 </div>
+              </section>
+
+              <section className="space-y-4">
+                <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  Background Image
+                </h3>
+                <BackgroundImageControl
+                  value={global.backgroundImage}
+                  onChange={(settings) => setGlobalBackgroundImage(settings)}
+                  onClear={() => setGlobalBackgroundImage(undefined)}
+                  showClear={global.backgroundImage !== undefined}
+                />
               </section>
 
               <section className="space-y-4">
@@ -195,11 +218,15 @@ export function GlobalSettingsPanel() {
                     label="Heading Color"
                     value={global.headingColor}
                     onChange={(headingColor) => setGlobalConfig({ headingColor })}
+                    showClear={global.headingColor !== defaultConfig.global.headingColor}
+                    onClear={() => clearGlobalColor('headingColor')}
                   />
                   <ColorPicker
                     label="Heading Background"
                     value={global.headingBackgroundColor}
                     onChange={(headingBackgroundColor) => setGlobalConfig({ headingBackgroundColor })}
+                    showClear={global.headingBackgroundColor !== defaultConfig.global.headingBackgroundColor}
+                    onClear={() => clearGlobalColor('headingBackgroundColor')}
                   />
                 </div>
               </section>
@@ -213,11 +240,15 @@ export function GlobalSettingsPanel() {
                     label="Link Color"
                     value={global.linkColor}
                     onChange={(linkColor) => setGlobalConfig({ linkColor })}
+                    showClear={global.linkColor !== defaultConfig.global.linkColor}
+                    onClear={() => clearGlobalColor('linkColor')}
                   />
                   <ColorPicker
                     label="Link Hover"
                     value={global.linkHoverColor}
                     onChange={(linkHoverColor) => setGlobalConfig({ linkHoverColor })}
+                    showClear={global.linkHoverColor !== defaultConfig.global.linkHoverColor}
+                    onClear={() => clearGlobalColor('linkHoverColor')}
                   />
                 </div>
               </section>
@@ -231,11 +262,15 @@ export function GlobalSettingsPanel() {
                     label="Border Color"
                     value={global.blockquoteBorderColor}
                     onChange={(blockquoteBorderColor) => setGlobalConfig({ blockquoteBorderColor })}
+                    showClear={global.blockquoteBorderColor !== defaultConfig.global.blockquoteBorderColor}
+                    onClear={() => clearGlobalColor('blockquoteBorderColor')}
                   />
                   <ColorPicker
                     label="Background"
                     value={global.blockquoteBackgroundColor}
                     onChange={(blockquoteBackgroundColor) => setGlobalConfig({ blockquoteBackgroundColor })}
+                    showClear={global.blockquoteBackgroundColor !== defaultConfig.global.blockquoteBackgroundColor}
+                    onClear={() => clearGlobalColor('blockquoteBackgroundColor')}
                   />
                 </div>
               </section>

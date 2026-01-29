@@ -50,7 +50,8 @@ ${this.generateTypography(global.typography, global.headingColor, global.heading
 ${this.generateSlideTypes()}
 }
 
-${this.generateVariants()}`;
+${this.generateVariants()}
+${this.generateCustomCSS()}`;
   }
 
   private buildGlobalStyles(global: any): string {
@@ -348,7 +349,7 @@ ${this.generateVariants()}`;
     return css.join("\n");
   }
 
-  private generateSlideLayout(type: SlideType, slide: SlideTypeConfig): string {
+  private generateSlideLayout(type: SlideType, _slide: SlideTypeConfig): string {
     const layouts: Record<string, () => string> = {
       default: () => "",
       intro: () => ``,
@@ -399,6 +400,18 @@ ${this.generateVariants()}`;
       })
       .filter(Boolean)
       .join("\n\n");
+  }
+
+  private generateCustomCSS(): string {
+    const { customCSS } = this.config;
+
+    if (!customCSS || customCSS.trim() === '') {
+      return '';
+    }
+
+    return `
+/* === CUSTOM CSS === */
+${customCSS}`;
   }
 
   generateMinified(): string {

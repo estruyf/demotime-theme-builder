@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import * as Accordion from '@radix-ui/react-accordion';
-import { ChevronDown, Settings, Layers, Image, FolderOpen, Plus, Check, Palette } from 'lucide-react';
+import { ChevronDown, Settings, Layers, Image, FolderOpen, Plus, Check, Palette, Upload, Code } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
 import { SLIDE_TYPES, SLIDE_TYPE_LABELS } from '../../constants/defaultConfig';
 
-type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts';
+type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts' | 'customcss';
 
 interface SidebarProps {
   activeSection: SidebarSection;
@@ -20,12 +20,50 @@ export function Sidebar({ activeSection, onSectionChange }: SidebarProps) {
     toggleSlideEnabled,
     getOverriddenProperties,
     getActiveThemeName,
+    addAsset,
   } = useThemeStore();
 
   const [openAccordion, setOpenAccordion] = useState<string[]>(['themes', 'theme', 'slides']);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const files = Array.from(e.target.files);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const dataUrl = evt.target?.result as string;
+          const type = file.type.startsWith('image/') ? 'image' : 'font';
+
+          addAsset({
+            id: `asset-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            filename: file.name,
+            type,
+            path: `${config.assets.basePath}${file.name}`,
+            dataUrl,
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      // Reset input
+      e.target.value = '';
+      // Switch to assets section
+      onSectionChange('assets');
+    }
+  }, [addAsset, config.assets.basePath, onSectionChange]);
 
   return (
     <aside className="w-64 border-r border-border bg-card flex flex-col h-full overflow-hidden">
+      {/* Hidden file input for asset upload */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        multiple
+        accept="image/*,.woff,.woff2,.ttf,.otf"
+        onChange={handleFileChange}
+        className="hidden"
+      />
+
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto">
         <Accordion.Root
@@ -209,6 +247,21 @@ export function Sidebar({ activeSection, onSectionChange }: SidebarProps) {
             </Accordion.Trigger>
             <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
               <div className="px-4 py-2">
+                {/* Add Asset Button */}
+                <button
+                  className={cn(
+                    'flex items-center gap-2 w-full px-3 py-2 rounded-md text-sm mb-2',
+                    'bg-primary text-primary-foreground hover:bg-primary/90 transition-colors'
+                  )}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    fileInputRef.current?.click();
+                  }}
+                >
+                  <Upload className="h-4 w-4" />
+                  Add Asset
+                </button>
+
                 {config.assets.assets.length === 0 ? (
                   <p className="text-xs text-muted-foreground">
                     No assets uploaded yet.
@@ -283,6 +336,35 @@ export function Sidebar({ activeSection, onSectionChange }: SidebarProps) {
                   <Plus className="h-4 w-4" />
                   Add Layout
                 </button>
+              </div>
+            </Accordion.Content>
+          </Accordion.Item>
+
+          {/* Custom CSS */}
+          <Accordion.Item value="customcss" className="border-b border-border">
+            <Accordion.Trigger
+              className={cn(
+                'flex items-center justify-between w-full px-4 py-3 text-sm font-medium',
+                'hover:bg-accent transition-colors',
+                activeSection === 'customcss' && 'bg-accent',
+                'group'
+              )}
+              onClick={() => onSectionChange('customcss')}
+            >
+              <div className="flex items-center gap-2">
+                <Code className="h-4 w-4" />
+                <span>Custom CSS</span>
+                {config.customCSS && config.customCSS.trim() !== '' && (
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                )}
+              </div>
+              <ChevronDown className="h-4 w-4 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+            </Accordion.Trigger>
+            <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+              <div className="px-4 py-2">
+                <p className="text-xs text-muted-foreground">
+                  Add custom CSS rules to extend your theme
+                </p>
               </div>
             </Accordion.Content>
           </Accordion.Item>

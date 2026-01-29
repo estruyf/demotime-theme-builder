@@ -4,8 +4,9 @@ import { SlideTypePanel } from '../panels/SlideTypePanel';
 import { LayoutBuilderPanel } from '../panels/LayoutBuilderPanel';
 import { AssetManagerPanel } from '../panels/AssetManagerPanel';
 import { ThemeManagerPanel } from '../panels/ThemeManagerPanel';
+import { CustomCSSPanel } from '../panels/CustomCSSPanel';
 
-type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts';
+type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts' | 'customcss';
 
 interface PropertiesPanelProps {
   activeSection: SidebarSection;
@@ -33,6 +34,9 @@ export function PropertiesPanel({ activeSection }: PropertiesPanelProps) {
 
       case 'layouts':
         return <LayoutBuilderPanel />;
+
+      case 'customcss':
+        return <CustomCSSPanel />;
 
       default:
         return <ThemeManagerPanel />;

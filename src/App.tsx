@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Header, Sidebar, Canvas, PropertiesPanel } from './components/layout';
 
-type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts';
+type SidebarSection = 'themes' | 'theme' | 'slides' | 'assets' | 'layouts' | 'customcss';
 
 function App() {
   const [activeSection, setActiveSection] = useState<SidebarSection>('themes');

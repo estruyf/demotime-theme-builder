@@ -175,6 +175,7 @@ export interface ThemeConfig {
   customLayouts: CustomLayout[];
   assets: AssetConfig;
   variants: ThemeVariant[];
+  customCSS?: string;
 }
 
 // Resolved styles after merging global and slide overrides

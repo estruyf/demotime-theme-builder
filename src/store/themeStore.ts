@@ -11,6 +11,7 @@ import type {
   Asset,
   CustomLayout,
   ThemeVariant,
+  BackgroundImageSettings,
 } from "../types/theme";
 import { createDefaultThemeConfig } from "../constants/defaultConfig";
 
@@ -43,6 +44,7 @@ interface ThemeStore {
   setGlobalBackgroundImage: (
     settings: BackgroundImageSettings | undefined,
   ) => void;
+  setCustomCSS: (css: string) => void;
 
   // Slide Override Actions
   setSlideOverride: <K extends keyof SlideTypeConfig>(
@@ -266,6 +268,21 @@ export const useThemeStore = create<ThemeStore>()(
                 ...state.config.global,
                 backgroundImage: settings,
               },
+            };
+            return {
+              config: updated,
+              themes: {
+                ...state.themes,
+                [state.activeThemeName]: updated,
+              },
+            };
+          }),
+
+        setCustomCSS: (css) =>
+          set((state) => {
+            const updated = {
+              ...state.config,
+              customCSS: css,
             };
             return {
               config: updated,

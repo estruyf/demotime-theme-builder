@@ -1,0 +1,75 @@
+/* VS Code Light Theme Variables for Demo Time Preview */
+
+:root {
+  /* Editor */
+  --vscode-editor-background: #ffffff;
+  --vscode-editor-foreground: #333333;
+  --vscode-editor-font-size: 1.1em;
+
+  /* Text */
+  --vscode-textPreformat-foreground: #a31515;
+  --vscode-textPreformat-background: #f5f5f5;
+  --vscode-textBlockQuote-border: #0078d4;
+  --vscode-textBlockQuote-background: #f3f9ff;
+
+  /* Links */
+  --vscode-textLink-foreground: #006ab1;
+  --vscode-textLink-activeForeground: #0065a9;
+
+  /* Panel */
+  --vscode-panel-border: #e0e0e0;
+
+  /* Table */
+  --vscode-keybindingTable-headerBackground: #f3f3f3;
+
+  /* Notifications */
+  --vscode-notifications-background: #f3f3f3;
+  --vscode-notifications-foreground: #333333;
+
+  /* Button */
+  --vscode-button-background: #0078d4;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #106ebe;
+
+  /* Input */
+  --vscode-input-background: #ffffff;
+  --vscode-input-foreground: #333333;
+  --vscode-input-border: #cecece;
+  --vscode-input-placeholderForeground: #767676;
+
+  /* Focus */
+  --vscode-focusBorder: #0078d4;
+
+  /* Badge */
+  --vscode-badge-background: #0078d4;
+  --vscode-badge-foreground: #ffffff;
+
+  /* Scrollbar */
+  --vscode-scrollbarSlider-background: rgba(100, 100, 100, 0.4);
+  --vscode-scrollbarSlider-hoverBackground: rgba(100, 100, 100, 0.7);
+  --vscode-scrollbarSlider-activeBackground: rgba(100, 100, 100, 0.8);
+
+  /* Selection */
+  --vscode-editor-selectionBackground: #add6ff;
+  --vscode-editor-inactiveSelectionBackground: #e5ebf1;
+
+  /* Line Numbers */
+  --vscode-editorLineNumber-foreground: #6e7681;
+  --vscode-editorLineNumber-activeForeground: #0b216f;
+
+  /* Widgets */
+  --vscode-editorWidget-background: #f3f3f3;
+  --vscode-editorWidget-border: #c8c8c8;
+  --vscode-editorWidget-foreground: #333333;
+
+  /* List */
+  --vscode-list-activeSelectionBackground: #0078d4;
+  --vscode-list-activeSelectionForeground: #ffffff;
+  --vscode-list-hoverBackground: #e8e8e8;
+  --vscode-list-focusBackground: #d6ebff;
+
+  /* Sidebar */
+  --vscode-sideBar-background: #f3f3f3;
+  --vscode-sideBar-foreground: #333333;
+  --vscode-sideBarTitle-foreground: #333333;
+}

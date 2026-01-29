@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import * as Select from '@radix-ui/react-select';
-import { ChevronDown, Check, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronDown, Check, ZoomIn, ZoomOut, Sun, Moon } from 'lucide-react';
 import Editor from '@monaco-editor/react';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
@@ -18,6 +18,7 @@ const ZOOM_LEVELS = [25, 50, 75, 100];
 export function Canvas({ showCode }: CanvasProps) {
   const { config, selectedSlideType, setSelectedSlideType } = useThemeStore();
   const [zoom, setZoom] = useState(75);
+  const [vscodeTheme, setVscodeTheme] = useState<'light' | 'dark'>('dark');
 
   const css = useMemo(() => generateCSS(config), [config]);
 
@@ -35,6 +36,10 @@ export function Canvas({ showCode }: CanvasProps) {
     if (idx > 0) {
       setZoom(ZOOM_LEVELS[idx - 1]);
     }
+  };
+
+  const toggleVscodeTheme = () => {
+    setVscodeTheme(vscodeTheme === 'dark' ? 'light' : 'dark');
   };
 
   return (
@@ -85,47 +90,78 @@ export function Canvas({ showCode }: CanvasProps) {
           </Select.Root>
         </div>
 
-        {/* Right: Zoom controls (only for preview) */}
+        {/* Right: VS Code theme toggle and Zoom controls (only for preview) */}
         {!showCode && (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleZoomOut}
-              disabled={zoom === ZOOM_LEVELS[0]}
-              className={cn(
-                'p-1.5 rounded hover:bg-accent transition-colors',
-                zoom === ZOOM_LEVELS[0] && 'opacity-50 cursor-not-allowed'
-              )}
-            >
-              <ZoomOut className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-1">
-              {ZOOM_LEVELS.map((level) => (
-                <button
-                  key={level}
-                  onClick={() => setZoom(level)}
-                  className={cn(
-                    'px-2 py-1 rounded text-xs transition-colors',
-                    zoom === level
-                      ? 'bg-primary text-primary-foreground'
-                      : 'hover:bg-accent'
-                  )}
-                >
-                  {level}%
-                </button>
-              ))}
+          <div className="flex items-center gap-4">
+            {/* VS Code Theme Toggle */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">VS Code:</span>
+              <button
+                onClick={toggleVscodeTheme}
+                className={cn(
+                  'flex items-center gap-1.5 px-2 py-1 rounded-md text-xs border border-input',
+                  'hover:bg-accent transition-colors'
+                )}
+                title={`Switch to ${vscodeTheme === 'dark' ? 'light' : 'dark'} theme`}
+              >
+                {vscodeTheme === 'dark' ? (
+                  <>
+                    <Moon className="h-3.5 w-3.5" />
+                    <span>Dark</span>
+                  </>
+                ) : (
+                  <>
+                    <Sun className="h-3.5 w-3.5" />
+                    <span>Light</span>
+                  </>
+                )}
+              </button>
             </div>
 
-            <button
-              onClick={handleZoomIn}
-              disabled={zoom === ZOOM_LEVELS[ZOOM_LEVELS.length - 1]}
-              className={cn(
-                'p-1.5 rounded hover:bg-accent transition-colors',
-                zoom === ZOOM_LEVELS[ZOOM_LEVELS.length - 1] && 'opacity-50 cursor-not-allowed'
-              )}
-            >
-              <ZoomIn className="h-4 w-4" />
-            </button>
+            {/* Divider */}
+            <div className="h-6 w-px bg-border" />
+
+            {/* Zoom controls */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleZoomOut}
+                disabled={zoom === ZOOM_LEVELS[0]}
+                className={cn(
+                  'p-1.5 rounded hover:bg-accent transition-colors',
+                  zoom === ZOOM_LEVELS[0] && 'opacity-50 cursor-not-allowed'
+                )}
+              >
+                <ZoomOut className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-1">
+                {ZOOM_LEVELS.map((level) => (
+                  <button
+                    key={level}
+                    onClick={() => setZoom(level)}
+                    className={cn(
+                      'px-2 py-1 rounded text-xs transition-colors',
+                      zoom === level
+                        ? 'bg-primary text-primary-foreground'
+                        : 'hover:bg-accent'
+                    )}
+                  >
+                    {level}%
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={handleZoomIn}
+                disabled={zoom === ZOOM_LEVELS[ZOOM_LEVELS.length - 1]}
+                className={cn(
+                  'p-1.5 rounded hover:bg-accent transition-colors',
+                  zoom === ZOOM_LEVELS[ZOOM_LEVELS.length - 1] && 'opacity-50 cursor-not-allowed'
+                )}
+              >
+                <ZoomIn className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -149,7 +185,7 @@ export function Canvas({ showCode }: CanvasProps) {
             }}
           />
         ) : (
-          <PreviewFrame slideType={currentSlideType} zoom={zoom} />
+          <PreviewFrame slideType={currentSlideType} zoom={zoom} vscodeTheme={vscodeTheme} />
         )}
       </div>
     </div>

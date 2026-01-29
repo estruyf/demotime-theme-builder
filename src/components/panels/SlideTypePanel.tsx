@@ -4,7 +4,7 @@ import { ChevronDown, Check, RotateCcw, Copy } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useThemeStore } from '../../store/themeStore';
 import { SLIDE_TYPE_LABELS, SLIDE_TYPE_DESCRIPTIONS, SLIDE_TYPES } from '../../constants/defaultConfig';
-import { ColorPicker, SpacingControl } from '../controls';
+import { ColorPicker, SpacingControl, BackgroundImageControl } from '../controls';
 import { OverridableProperty } from '../controls/OverridableProperty';
 import type { SlideType, SlideTypeConfig } from '../../types/theme';
 
@@ -167,6 +167,19 @@ export function SlideTypePanel({ slideType }: SlideTypePanelProps) {
                   )}
                 />
               </div>
+            </section>
+
+            {/* Background Image Section */}
+            <section className="space-y-4">
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Background Image
+              </h3>
+              <BackgroundImageControl
+                value={slideConfig.backgroundImage === null ? undefined : slideConfig.backgroundImage}
+                onChange={(settings) => setSlideOverride(slideType, 'backgroundImage', settings || null)}
+                onClear={() => resetSlideProperty(slideType, 'backgroundImage')}
+                showClear={slideConfig.backgroundImage !== undefined}
+              />
             </section>
 
             {/* Typography Section */}

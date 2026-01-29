@@ -4,20 +4,23 @@ import { generateCSS } from '../../generators/cssGenerator';
 import { sampleContent } from '../../constants/sampleContent';
 import type { SlideType } from '../../types/theme';
 import previewBaseCSS from './preview-base.css?inline';
+import vscodeLightCSS from './vscode-light-theme.css?inline';
+import vscodeDarkCSS from './vscode-dark-theme.css?inline';
 import { twoColumnFormatting } from '../../utils/twoColumnFormatting';
 
 interface PreviewFrameProps {
   slideType: SlideType;
   zoom?: number;
+  vscodeTheme?: 'light' | 'dark';
 }
 
-export function PreviewFrame({ slideType, zoom = 100 }: PreviewFrameProps) {
+export function PreviewFrame({ slideType, zoom = 100, vscodeTheme = 'dark' }: PreviewFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const { config, getResolvedSlideStyles } = useThemeStore();
+  const { config } = useThemeStore();
 
   const css = useMemo(() => generateCSS(config), [config]);
-  const resolvedStyles = getResolvedSlideStyles(slideType);
   const content = sampleContent[slideType];
+  const vscodeThemeCSS = vscodeTheme === 'dark' ? vscodeDarkCSS : vscodeLightCSS;
 
   const html = useMemo(() => {
     return `<!DOCTYPE html>
@@ -27,6 +30,9 @@ export function PreviewFrame({ slideType, zoom = 100 }: PreviewFrameProps) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Preview</title>
   <style>
+    /* VS Code Theme Variables */
+    ${vscodeThemeCSS}
+
     ${previewBaseCSS}
 
     /* Generated theme CSS */
@@ -50,7 +56,7 @@ export function PreviewFrame({ slideType, zoom = 100 }: PreviewFrameProps) {
   </div>
 </body>
 </html>`;
-  }, [css, config.metadata.name, slideType, content]);
+  }, [css, config, slideType, content, vscodeThemeCSS]);
 
   useEffect(() => {
     if (iframeRef.current) {
