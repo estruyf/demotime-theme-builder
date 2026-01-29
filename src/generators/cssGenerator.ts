@@ -10,9 +10,11 @@ import type {
 
 export class CSSGenerator {
   private config: ThemeConfig;
+  private assetUrlMap?: Map<string, string>; // Maps asset paths to URLs (data URLs or real paths)
 
-  constructor(config: ThemeConfig) {
+  constructor(config: ThemeConfig, assetUrlMap?: Map<string, string>) {
     this.config = config;
+    this.assetUrlMap = assetUrlMap;
   }
 
   generate(): string {
@@ -108,14 +110,14 @@ ${this.generateCustomCSS()}`;
     if (!bg?.image) return "";
 
     const lines: string[] = [];
-    lines.push(`background-image: url("${bg.image}");`);
-    lines.push(`background-repeat: ${bg.repeat};`);
-    lines.push(`background-size: ${bg.size};`);
-    lines.push(`background-position: ${bg.position};`);
 
-    if (bg.opacity !== undefined && bg.opacity < 1) {
-      lines.push(`opacity: ${bg.opacity};`);
-    }
+    // Use mapped URL if available (e.g., data URL for preview), otherwise use original
+    const imageUrl = this.assetUrlMap?.get(bg.image) || bg.image;
+
+    lines.push(`background-image: url("${imageUrl}");`);
+    lines.push(`background-repeat: ${bg.repeat || "no-repeat"};`);
+    lines.push(`background-size: ${bg.size || "cover"};`);
+    lines.push(`background-position: ${bg.position || "center center"};`);
 
     return lines.map((l) => "    " + l).join("\n");
   }
@@ -349,7 +351,10 @@ ${this.generateCustomCSS()}`;
     return css.join("\n");
   }
 
-  private generateSlideLayout(type: SlideType, _slide: SlideTypeConfig): string {
+  private generateSlideLayout(
+    type: SlideType,
+    _slide: SlideTypeConfig,
+  ): string {
     const layouts: Record<string, () => string> = {
       default: () => "",
       intro: () => ``,
@@ -405,8 +410,8 @@ ${this.generateCustomCSS()}`;
   private generateCustomCSS(): string {
     const { customCSS } = this.config;
 
-    if (!customCSS || customCSS.trim() === '') {
-      return '';
+    if (!customCSS || customCSS.trim() === "") {
+      return "";
     }
 
     return `
@@ -429,6 +434,22 @@ ${customCSS}`;
 
 export function generateCSS(config: ThemeConfig): string {
   const generator = new CSSGenerator(config);
+  return generator.generate();
+}
+
+export function generatePreviewCSS(config: ThemeConfig): string {
+  // Create a map of asset paths to their data URLs for preview
+  const assetUrlMap = new Map<string, string>();
+
+  for (const asset of config.assets.assets) {
+    if (asset.dataUrl) {
+      assetUrlMap.set(asset.path, asset.dataUrl);
+      // Also map by filename in case assets are referenced that way
+      assetUrlMap.set(asset.filename, asset.dataUrl);
+    }
+  }
+
+  const generator = new CSSGenerator(config, assetUrlMap);
   return generator.generate();
 }
 

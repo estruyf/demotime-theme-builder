@@ -1,6 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react';
 import { useThemeStore } from '../../store/themeStore';
-import { generateCSS } from '../../generators/cssGenerator';
+import { generatePreviewCSS } from '../../generators/cssGenerator';
 import { sampleContent } from '../../constants/sampleContent';
 import type { SlideType } from '../../types/theme';
 import previewBaseCSS from './preview-base.css?inline';
@@ -18,7 +18,7 @@ export function PreviewFrame({ slideType, zoom = 100, vscodeTheme = 'dark' }: Pr
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const { config } = useThemeStore();
 
-  const css = useMemo(() => generateCSS(config), [config]);
+  const css = useMemo(() => generatePreviewCSS(config), [config]);
   const content = sampleContent[slideType];
   const vscodeThemeCSS = vscodeTheme === 'dark' ? vscodeDarkCSS : vscodeLightCSS;
 
@@ -41,9 +41,8 @@ export function PreviewFrame({ slideType, zoom = 100, vscodeTheme = 'dark' }: Pr
 </head>
 <body>
   <div class="slide ${config.metadata.name}">
-    <div class="slide__layout ${slideType}" ${slideType === "image" ? `style="color: white; background-image: url(&quot;https://images.unsplash.com/photo-1739382120576-b1434e8bc4d3?q=80&w=3775&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&quot;); background-repeat: no-repeat; background-size: cover; background-position: center center;"` : ''}>
-
-      ${slideType === 'image-left' ? `<div class="slide__image_left w-full h-full" style="color: white; background-image: url(&quot;https://images.unsplash.com/photo-1739382120576-b1434e8bc4d3?q=80&amp;w=3775&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&quot;); background-repeat: no-repeat; background-size: cover; background-position: center center;"></div>` : ''}
+    <div class="slide__layout ${slideType}">
+      ${slideType === 'image-left' ? `<div class="slide__image_left w-full h-full"></div>` : ''}
 
       <div class="slide__content">
         <div class="slide__content__inner">
@@ -51,12 +50,12 @@ export function PreviewFrame({ slideType, zoom = 100, vscodeTheme = 'dark' }: Pr
         </div>
       </div>
 
-      ${slideType === 'image-right' ? `<div class="slide__image_right w-full h-full" style="color: white; background-image: url(&quot;https://images.unsplash.com/photo-1739382120576-b1434e8bc4d3?q=80&amp;w=3775&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&quot;); background-repeat: no-repeat; background-size: cover; background-position: center center;"></div>` : ''}
+      ${slideType === 'image-right' ? `<div class="slide__image_right w-full h-full"></div>` : ''}
     </div>
   </div>
 </body>
 </html>`;
-  }, [css, config, slideType, content, vscodeThemeCSS]);
+  }, [css, config.metadata.name, slideType, content, vscodeThemeCSS]);
 
   useEffect(() => {
     if (iframeRef.current) {

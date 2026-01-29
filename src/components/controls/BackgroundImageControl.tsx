@@ -16,7 +16,6 @@ const defaultSettings: BackgroundImageSettings = {
   repeat: 'no-repeat',
   size: 'cover',
   position: 'center center',
-  opacity: 1,
 };
 
 export function BackgroundImageControl({
@@ -28,13 +27,14 @@ export function BackgroundImageControl({
   const { config } = useThemeStore();
   const imageAssets = config.assets.assets.filter((a) => a.type === 'image');
 
-  const settings: BackgroundImageSettings = value || defaultSettings;
+  const settings: BackgroundImageSettings = value ? { ...defaultSettings, ...value } : defaultSettings;
 
   const updateSetting = <K extends keyof BackgroundImageSettings>(
     key: K,
     newValue: BackgroundImageSettings[K]
   ) => {
     onChange({
+      ...defaultSettings,
       ...settings,
       [key]: newValue,
     });
@@ -42,6 +42,7 @@ export function BackgroundImageControl({
 
   const handleAssetSelect = (assetPath: string) => {
     onChange({
+      ...defaultSettings,
       ...settings,
       image: assetPath,
     });
@@ -289,21 +290,6 @@ export function BackgroundImageControl({
         />
       </div>
 
-      {/* Opacity */}
-      <div>
-        <label className="text-xs text-muted-foreground block mb-1">
-          Opacity: {(settings.opacity ?? 1) * 100}%
-        </label>
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.1"
-          value={settings.opacity ?? 1}
-          onChange={(e) => updateSetting('opacity', parseFloat(e.target.value))}
-          className="w-full"
-        />
-      </div>
     </div>
   );
 }

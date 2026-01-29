@@ -32,7 +32,6 @@ export interface BackgroundImageSettings {
   repeat: 'no-repeat' | 'repeat' | 'repeat-x' | 'repeat-y';
   size: 'cover' | 'contain' | 'auto' | string;
   position: string;
-  opacity?: number;
   overlay?: string;
 }
 
