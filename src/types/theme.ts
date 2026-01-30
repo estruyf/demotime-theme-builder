@@ -1,15 +1,15 @@
 // Theme Types for Demo Time Theme Creator
 
 export type SlideType =
-  | 'default'
-  | 'intro'
-  | 'quote'
-  | 'section'
-  | 'image'
-  | 'image-left'
-  | 'image-right'
-  | 'two-columns'
-  | 'video';
+  | "default"
+  | "intro"
+  | "quote"
+  | "section"
+  | "image"
+  | "image-left"
+  | "image-right"
+  | "two-columns"
+  | "video";
 
 export interface ThemeMetadata {
   name: string;
@@ -24,13 +24,13 @@ export interface Spacing {
   right: number;
   bottom: number;
   left: number;
-  unit: 'px' | 'em' | 'rem' | '%';
+  unit: "px" | "em" | "rem" | "%";
 }
 
 export interface BackgroundImageSettings {
   image?: string;
-  repeat: 'no-repeat' | 'repeat' | 'repeat-x' | 'repeat-y';
-  size: 'cover' | 'contain' | 'auto' | string;
+  repeat: "no-repeat" | "repeat" | "repeat-x" | "repeat-y";
+  size: "cover" | "contain" | "auto" | string;
   position: string;
   overlay?: string;
 }
@@ -91,7 +91,7 @@ export interface GlobalConfig {
 export interface SlideSpecialConfig {
   // For image-left / image-right
   imagePosition?: string;
-  imageSizeMode?: 'contain' | 'cover';
+  imageSizeMode?: "contain" | "cover";
   splitRatio?: string;
 
   // For two-columns
@@ -126,9 +126,9 @@ export interface SlideTypeConfig {
   typography?: Partial<TypographyScale>;
 
   // === LAYOUT-SPECIFIC (not inherited) ===
-  contentAlignment: 'start' | 'center' | 'end';
-  contentJustify: 'start' | 'center' | 'end' | 'between';
-  textAlign: 'left' | 'center' | 'right';
+  contentAlignment: "start" | "center" | "end";
+  contentJustify: "start" | "center" | "end" | "between";
+  textAlign: "left" | "center" | "right";
   specialConfig?: SlideSpecialConfig;
 }
 
@@ -140,7 +140,7 @@ export interface ThemeVariant {
 export interface Asset {
   id: string;
   filename: string;
-  type: 'image' | 'font';
+  type: "image" | "font";
   path: string;
   dataUrl?: string;
 }
@@ -152,7 +152,7 @@ export interface AssetConfig {
 
 export interface LayoutMetadata {
   key: string;
-  type: 'text' | 'image' | 'color' | 'select' | 'boolean';
+  type: "text" | "image" | "color" | "select" | "boolean";
   label: string;
   defaultValue?: unknown;
   options?: string[];
@@ -161,7 +161,7 @@ export interface LayoutMetadata {
 export interface CustomLayout {
   id: string;
   name: string;
-  type: 'html' | 'hbs';
+  type: "html" | "hbs";
   template: string;
   styles: string;
   metadata: LayoutMetadata[];
@@ -194,7 +194,7 @@ export interface ResolvedStyles {
   typography: TypographyScale;
 }
 
-export type PreviewMode = 'single' | 'carousel' | 'custom';
+export type PreviewMode = "single" | "carousel" | "custom";
 
 export interface PreviewState {
   mode: PreviewMode;
