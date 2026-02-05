@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# DemoTime Theme Builder
 
-Currently, two official plugins are available:
+A small visual theme builder for DemoTime slides — built with React, TypeScript and Vite. It provides a live preview and a set of controls that let you create, tweak, and export presentation themes (colors, spacing, typography, assets and custom CSS).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Key goals:
+- Make theme token editing fast with a live preview
+- Provide reusable presets and exportable theme packages
+- Offer panels for assets, layout, and custom CSS to speed iteration
 
-## React Compiler
+Built with: React, TypeScript, Vite, Zustand (state), Radix UI primitives.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Features
+- Live preview frame with light/dark variants
+- Theme token controls (colors, spacing, fonts)
+- Asset manager for images and background media
+- Custom CSS editor and export to ZIP/CSS
+- Presets and theme import/export
 
-## Expanding the ESLint configuration
+Quick start
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install dependencies
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Start the dev server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+3. Open http://localhost:5173 and interact with the builder UI.
+
+Available scripts
+- `npm run dev` — run Vite dev server
+- `npm run build` — build the app (`tsc -b && vite build`)
+- `npm run preview` — preview the production build
+- `npm run lint` — run ESLint
+
+How to use the app (overview)
+- Theme Manager: create, edit, and switch theme presets.
+- Layout Builder: compose slide layouts and adjust spacing.
+- Asset Manager: upload and organize images used by slides.
+- Custom CSS: add arbitrary CSS and preview it live.
+- Export: generate a ZIP or standalone CSS for distribution.
+
+Code pointers
+- Main entry: `src/main.tsx`
+- Theme state: `src/store/themeStore.ts`
+- CSS generator: `src/generators/cssGenerator.ts`
+- Export helper: `src/utils/exportTheme.ts`
+
+Contributing
+- Open an issue or PR. Run the dev server and make changes in `src/`.
+- Follow existing code style and run `npm run lint` before creating a PR.
+
+License
+- MIT
+
