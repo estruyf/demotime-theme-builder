@@ -1,7 +1,10 @@
 
 # DemoTime Theme Builder
 
-A small visual theme builder for DemoTime slides — built with React, TypeScript and Vite. It provides a live preview and a set of controls that let you create, tweak, and export presentation themes (colors, spacing, typography, assets and custom CSS).
+A small visual theme builder for DemoTime slides — built with React, TypeScript
+and Vite. It provides a live preview and a set of controls that let you create,
+tweak, and export presentation themes (colors, spacing, typography, assets and
+custom CSS).
 
 Key goals:
 - Make theme token editing fast with a live preview
